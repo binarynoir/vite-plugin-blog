@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Changed
+
+- The announcement banner is left off the announced post's own page, where it would link to the page it's on.
+- `announcements.include` also gets the announced post, so a site can leave the banner off pages that post is about.
+
 ## [0.6.1] - 2026-11-26
 
 ### Changed
