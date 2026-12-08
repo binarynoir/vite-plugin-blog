@@ -101,6 +101,28 @@ describe("announcement banner", () => {
     expect(none.read("blog/index.html")).not.toContain('class="blog-announcement"');
     expect(none.has("blog/announcements/index.html")).toBe(true);
   });
+
+  it("leaves the announced post's own page out, so it never links to the page it's on", async () => {
+    const { read } = await built();
+    expect(read("blog/notice/index.html")).not.toContain('class="blog-announcement"');
+    expect(read("blog/notice/index.html")).not.toContain("data-blog-announcement=");
+    expect(read("blog/hello/index.html")).toContain('class="blog-announcement"');
+  });
+
+  it("gives include() the announced post, to leave out pages it's about", async () => {
+    const seen = new Set<string>();
+    const { read } = await built({
+      announcements: {
+        include: (page, post) => {
+          seen.add(post.slug);
+          return !(page === "/" && post.slug === "notice");
+        },
+      },
+    });
+    expect([...seen]).toEqual(["notice"]);
+    expect(read("index.html")).not.toContain('class="blog-announcement"');
+    expect(read("blog/index.html")).toContain('class="blog-announcement"');
+  });
 });
 
 describe("feeds and sitemap", () => {

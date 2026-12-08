@@ -312,8 +312,10 @@ export function blogPlugin(userOptions: BlogOptions): Plugin {
         }
         if (!bannerEnabled()) return html;
         const settings = options.announcements || {};
-        if (settings.include && !settings.include(sitePath)) return html;
         const newest = content.announcements[0]!;
+        // Never on the announced post itself: the banner would link to the page it's on.
+        if (joinUrl(options.siteBase, sitePath) === newest.url) return html;
+        if (settings.include && !settings.include(sitePath, newest)) return html;
         const attributes: Record<string, string> = {
           "data-blog-announcement": announcementId(newest),
         };
