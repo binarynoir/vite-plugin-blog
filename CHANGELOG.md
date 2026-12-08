@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-07
+
 ### Changed
 
 - The announcement banner is left off the announced post's own page, where it would link to the page it's on.
