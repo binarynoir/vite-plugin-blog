@@ -196,12 +196,12 @@ announcement:
 - **Ending.** After `until`, the banner stops showing it, at once in the browser and from
   the next build on. A daily scheduled build keeps the HTML in step.
 
-| Option                     | Default                        | What it does                                                                |
-| -------------------------- | ------------------------------ | --------------------------------------------------------------------------- |
-| `announcements.placement`  | `"body"`                       | `"body"`: first in `<body>`. `"marker"`: only at `<!--blog:announcement-->` |
-| `announcements.include`    | every page                     | `(path) => boolean`, by the page's path: `/`, `/pricing/`                   |
-| `announcements.styles`     | `true`                         | `false` keeps only the rule that hides a dismissed banner                   |
-| `announcements.storageKey` | `blog-announcements-dismissed` | The `localStorage` key                                                      |
+| Option                     | Default                        | What it does                                                                                                                       |
+| -------------------------- | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `announcements.placement`  | `"body"`                       | `"body"`: first in `<body>`. `"marker"`: only at `<!--blog:announcement-->`                                                        |
+| `announcements.include`    | every page                     | `(path, post) => boolean`, by the page's path (`/`, `/pricing/`) and the announced post. The post's own page never gets the banner |
+| `announcements.styles`     | `true`                         | `false` keeps only the rule that hides a dismissed banner                                                                          |
+| `announcements.storageKey` | `blog-announcements-dismissed` | The `localStorage` key                                                                                                             |
 
 `announcements: false` turns the banner off. Restyle it with `--blog-announcement-bg` and
 `--blog-announcement-color`, or your own rules for `.blog-announcement`,

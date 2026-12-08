@@ -288,8 +288,12 @@ export interface BlogAnnouncementOptions {
    * `<!--blog:announcement-->`.
    */
   placement?: "body" | "marker";
-  /** Which pages get the banner, by their path (`/`, `/blog/`, `/pricing/`). Default: all. */
-  include?: (path: string) => boolean;
+  /**
+   * Which pages get the banner, by their path (`/`, `/blog/`, `/pricing/`), with the post
+   * it announces, so a site can leave it off pages that post is about. Default: every page
+   * but the announced post's own, which never gets it.
+   */
+  include?: (path: string, post: BlogPost) => boolean;
   /** Add the default stylesheet. `false` keeps only the rule that hides a dismissed banner. Default `true`. */
   styles?: boolean;
   /** The `localStorage` key that holds dismissed announcements. Default `blog-announcements-dismissed`. */
