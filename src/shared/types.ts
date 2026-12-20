@@ -87,6 +87,10 @@ export interface BlogLabels {
   openInReader: string;
   viewFeed: string;
   aboutFeeds: string;
+  /** Before the email link, when the subscribe dialog has one. */
+  emailHint: string;
+  /** The email link's text, when the subscribe dialog has one. */
+  emailLink: string;
   /** The dialog's close button. */
   close: string;
   /** The search field's label and placeholder. */

@@ -249,6 +249,14 @@ import { blog } from "virtual:blog/latest";
 if (blog) enhanceFeedLinks({ feeds: blog.feeds, title: blog.feedTitle, labels: blog.labels });
 ```
 
+To offer email too, give `email` the page where readers sign up, such as a
+newsletter's signup page. The dialog ends with "Rather have new posts by email? Get
+them by email" (`labels.emailHint` and `labels.emailLink`), linking there:
+
+```ts
+enhanceFeedLinks({ feeds: blog.feeds, title: blog.feedTitle, email: "/newsletter/" });
+```
+
 `openSubscribeDialog(options, format?)` opens it from your own button.
 The breadcrumb's "Blog" always goes to the plain index.
 
