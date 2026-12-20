@@ -53,6 +53,8 @@ export const DEFAULT_LABELS: BlogLabels = {
   openInReader: "Open in your feed reader",
   viewFeed: "View the feed",
   aboutFeeds: "What is a feed?",
+  emailHint: "Rather have new posts by email?",
+  emailLink: "Get them by email",
   close: "Close",
   search: "Search posts",
   searchTopic: "Search {tag} posts",

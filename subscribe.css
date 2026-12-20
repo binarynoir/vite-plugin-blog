@@ -209,6 +209,17 @@
   color: var(--blog-muted, color-mix(in srgb, CanvasText 64%, Canvas));
 }
 
+:where(.blog-subscribe-email) {
+  margin: 16px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--blog-border, color-mix(in srgb, CanvasText 14%, Canvas));
+  font-size: 14px;
+}
+:where(.blog-subscribe-email a) {
+  color: var(--blog-accent, LinkText);
+  font-weight: 600;
+}
+
 @media (max-width: 560px) {
   :where(.blog-subscribe) {
     padding: 20px;

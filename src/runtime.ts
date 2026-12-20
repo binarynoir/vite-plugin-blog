@@ -96,6 +96,8 @@ export interface EnhanceOptions {
   copiedFor?: number;
   /** Open the subscribe dialog from links to the feeds. Default `true`. */
   subscribe?: boolean;
+  /** A page where readers get new posts by email, linked at the end of the subscribe dialog. */
+  subscribeEmail?: string;
 }
 
 function copyButton(
@@ -132,7 +134,13 @@ export function enhanceBlogPage(
   const stopFeeds =
     options.subscribe !== false && config?.feeds?.length
       ? enhanceFeedLinks(
-          { feeds: config.feeds, title: config.feedTitle ?? labels.blog, labels, copiedFor: wait },
+          {
+            feeds: config.feeds,
+            title: config.feedTitle ?? labels.blog,
+            labels,
+            copiedFor: wait,
+            email: options.subscribeEmail,
+          },
           doc,
         )
       : () => {};

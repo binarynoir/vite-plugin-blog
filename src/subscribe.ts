@@ -32,6 +32,11 @@ export interface BlogSubscribeOptions {
   labels?: Partial<BlogLabels>;
   /** How long "Copied" shows, in milliseconds. Default 1600. */
   copiedFor?: number;
+  /**
+   * A page where readers can get new posts by email, such as a newsletter's signup
+   * page. Shown at the end of the dialog with `labels.emailHint` and `labels.emailLink`.
+   */
+  email?: string;
 }
 
 /** Feeds as a list in RSS, Atom, JSON Feed order, from either form `BlogSubscribeOptions` takes. */
@@ -254,8 +259,26 @@ export function renderSubscribeDialog(
     });
   });
 
+  const email: HTMLElement[] = [];
+  if (options.email) {
+    const row = make(doc, "p", `${CLASS}-email`, `${labels.emailHint} `);
+    const link = make(doc, "a", "", labels.emailLink);
+    link.href = options.email;
+    row.append(link);
+    email.push(row);
+  }
+
   show(chosen);
-  dialog.append(close, title, hint, ...(feeds.length > 1 ? [formats] : []), field, note, links);
+  dialog.append(
+    close,
+    title,
+    hint,
+    ...(feeds.length > 1 ? [formats] : []),
+    field,
+    note,
+    links,
+    ...email,
+  );
   // A click on the backdrop lands on the dialog itself: it closes, as a click outside a menu would.
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) dialog.close();

@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- `email` in the subscribe dialog's options: a link to a page where readers get new posts by email, at the end of the dialog, with the labels `emailHint` and `emailLink`. `enhanceBlogPage()` takes it as `subscribeEmail`.
+
 ## [0.7.0] - 2026-12-07
 
 ### Changed
