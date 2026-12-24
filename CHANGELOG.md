@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Update dependencies: @shikijs/transformers 4.8.2, image-size 2.4.0, markdown-it 15.2.1, shiki 4.8.2, plus the development dependencies
+
 ## [0.8.0] - 2026-12-20
 
 ### Added
