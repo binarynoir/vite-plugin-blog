@@ -173,6 +173,14 @@ function fences(md: MarkdownIt, highlighter: CodeHighlighter | null): void {
   };
 }
 
+/** Each table in a `.table-scroll`, so a wide one scrolls on its own instead of widening the page. */
+function tables(md: MarkdownIt): void {
+  md.renderer.rules.table_open = (tokens, index, options, _env, self) =>
+    `<div class="table-scroll">${self.renderToken(tokens, index, options)}`;
+  md.renderer.rules.table_close = (tokens, index, options, _env, self) =>
+    `${self.renderToken(tokens, index, options).trimEnd()}</div>\n`;
+}
+
 /** The fence languages in some Markdown, so their grammars can load before rendering. */
 export function fenceLanguages(md: MarkdownIt, content: string): Set<string> {
   const langs = new Set<string>();
@@ -209,6 +217,7 @@ export function createMarkdown(options: {
   images(md);
   links(md);
   fences(md, options.highlighter);
+  tables(md);
   options.extend?.(md);
   return md;
 }

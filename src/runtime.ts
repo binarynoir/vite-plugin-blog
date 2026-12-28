@@ -120,9 +120,23 @@ function copyButton(
   });
 }
 
+/** Lets the keyboard reach, and so scroll, tables too wide for the page. Others add no tab stop. */
+function focusWideTables(doc: Document): () => void {
+  const boxes = [...doc.querySelectorAll<HTMLElement>(".table-scroll")];
+  if (!boxes.length || typeof ResizeObserver === "undefined") return () => {};
+  const observer = new ResizeObserver(() => {
+    for (const box of boxes) {
+      if (box.scrollWidth > box.clientWidth) box.tabIndex = 0;
+      else box.removeAttribute("tabindex");
+    }
+  });
+  for (const box of boxes) observer.observe(box);
+  return () => observer.disconnect();
+}
+
 /**
  * Progressive extras for a post page. The article reads without them.
- * Returns a function that undoes the table of contents observer and the feed links.
+ * Returns a function that undoes the observers and the feed links.
  */
 export function enhanceBlogPage(
   options: EnhanceOptions = {},
@@ -171,7 +185,11 @@ export function enhanceBlogPage(
     }
   }
 
-  let stop = stopFeeds;
+  const stopTables = focusWideTables(doc);
+  let stop = () => {
+    stopTables();
+    stopFeeds();
+  };
   const links = [...doc.querySelectorAll<HTMLAnchorElement>(".blog-toc a[href^='#']")];
   if (
     options.tocHighlight !== false &&
@@ -212,6 +230,7 @@ export function enhanceBlogPage(
     for (const heading of headings) observer.observe(heading);
     stop = () => {
       observer.disconnect();
+      stopTables();
       stopFeeds();
     };
   }

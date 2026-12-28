@@ -35,6 +35,19 @@ async function load(options: Partial<BlogOptions> = {}) {
   return createLoader(resolved, (file) => `./${path.basename(file)}`)();
 }
 
+/** WCAG contrast ratio between two 6-digit hex colors. */
+function contrast(a: string, b: string): number {
+  const luminance = (hex: string) => {
+    const [red, green, blue] = [1, 3, 5].map((start) => {
+      const channel = parseInt(hex.slice(start, start + 2), 16) / 255;
+      return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+    }) as [number, number, number];
+    return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+  };
+  const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x) as [number, number];
+  return (light + 0.05) / (dark + 0.05);
+}
+
 describe("checks", () => {
   it("reports missing and too-long fields, with the file", async () => {
     site({ bad: `---\ntitle: ${"x".repeat(71)}\ndate: soon\n---\n\nHi.\n` });
@@ -160,6 +173,25 @@ describe("front matter", () => {
 });
 
 describe("markdown", () => {
+  it("puts each table in a box of its own, so a wide one doesn't widen the page", async () => {
+    site({ a: post("| Name | Value |\n| --- | --- |\n| one | 1 |") });
+    const html = (await load()).posts[0]!.html;
+    expect(html).toMatch(/^<div class="table-scroll"><table>[\s\S]*<\/table><\/div>\n$/);
+  });
+
+  it("highlights code in readable colors by default, in light and dark", async () => {
+    const code = "// A comment\nexport const total: number = sum([1, 2], `n: ${n}`) ?? null;";
+    site({ a: post(`\`\`\`ts\n${code}\n\`\`\``) });
+    const { css } = await load({ highlight: undefined });
+    for (const theme of ["light", "dark"]) {
+      const background = css.match(new RegExp(`--shiki-${theme}-bg:(#[0-9a-f]{6})`, "i"))![1]!;
+      const colors = [...css.matchAll(new RegExp(`--shiki-${theme}:(#[0-9a-f]{6})`, "gi"))];
+      expect(colors.length).toBeGreaterThan(3);
+      for (const [, color] of colors)
+        expect(contrast(color!, background), `${color} in ${theme}`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
   it("gives headings unique ids, and lists ## and ### in the table of contents", async () => {
     site({ a: post("## Set up DNS\n\n### Step `one`\n\n## Set up DNS\n\n#### Deep") });
     const [result] = (await load()).posts;

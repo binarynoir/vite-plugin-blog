@@ -230,7 +230,10 @@ export function createLoader(
       options.highlight === false
         ? Promise.resolve(null)
         : createCodeHighlighter({
-            themes: options.highlight?.themes ?? { light: "github-light", dark: "github-dark" },
+            themes: options.highlight?.themes ?? {
+              light: "github-light-default",
+              dark: "github-dark-default",
+            },
             classPrefix: options.highlight?.classPrefix ?? "sk-",
           });
     const resolved = await highlighter;

@@ -19,7 +19,7 @@
   --blog-accent-hover: var(--blog-accent);
   --blog-accent-tint: color-mix(in srgb, var(--blog-accent) 12%, Canvas);
   --blog-accent-tint-text: var(--blog-accent);
-  --blog-warning: #b45309;
+  --blog-warning: color-mix(in srgb, #d97706 65%, CanvasText);
   --blog-warning-tint: color-mix(in srgb, var(--blog-warning) 14%, Canvas);
   --blog-focus: var(--blog-accent);
   --blog-code-bg: #0d1117;
@@ -804,7 +804,7 @@
   line-height: 1.65;
   overflow-wrap: break-word;
 }
-:where(.blog-prose) :where(p, ul, ol, blockquote, figure, table, .code-block) {
+:where(.blog-prose) :where(p, ul, ol, blockquote, figure, table, .table-scroll, .code-block) {
   margin: 0 0 20px;
 }
 :where(.blog-prose) :where(h2) {
@@ -877,6 +877,17 @@
   margin-top: 8px;
   color: var(--blog-muted);
   font-size: 14px;
+}
+/* A wide table scrolls on its own, so the page doesn't. */
+:where(.blog-prose .table-scroll) {
+  overflow-x: auto;
+}
+:where(.blog-prose .table-scroll > table) {
+  margin: 0;
+}
+:where(.blog-prose .table-scroll:focus-visible) {
+  outline: 2px solid var(--blog-focus);
+  outline-offset: 2px;
 }
 :where(.blog-prose) :where(table) {
   width: 100%;

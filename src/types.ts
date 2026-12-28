@@ -398,7 +398,7 @@ export interface BlogOptions {
   highlight?:
     | false
     | {
-        /** Default `{ light: "github-light", dark: "github-dark" }`. */
+        /** Default `{ light: "github-light-default", dark: "github-dark-default" }`. */
         themes?: { light: string; dark: string };
         /** Prefix for the generated color classes. Default `sk-`. */
         classPrefix?: string;

@@ -111,13 +111,15 @@ export default defineConfig({
 
 The page shell is any HTML page with two markers, used for posts and lists alike. Use
 root paths (`/src/post.ts`) in it, since pages are served from `/blog/{slug}/`. Leave out
-`<title>`; the plugin writes it.
+`<title>`; the plugin writes it. Keep the `viewport` tag: phones show a shrunken desktop
+page without it.
 
 ```html
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!--blog:head-->
   </head>
   <body>
@@ -134,7 +136,8 @@ import "@binarynoir/vite-plugin-blog/styles.css"; // optional: default styles
 import { enhanceBlogPage } from "@binarynoir/vite-plugin-blog/runtime";
 import { mountBlogExplorer } from "@binarynoir/vite-plugin-blog/vue"; // needs vue
 
-enhanceBlogPage(); // copy buttons, "Copy link", contents highlight, subscribe dialog
+// Copy buttons, "Copy link", contents highlight, subscribe dialog, keyboard scrolling for wide tables.
+enhanceBlogPage();
 mountBlogExplorer(); // search on the index and tag pages; does nothing elsewhere
 ```
 
@@ -172,7 +175,8 @@ jane: { name: Jane Doe, url: https://example.com/jane, email: jane@example.com }
 
 Highlighting uses CSS `light-dark()`, so it follows the page's `color-scheme`. Set
 `color-scheme: light dark` on `:root`, and `color-scheme: dark` or `light` when your
-theme switch picks one.
+theme switch picks one. The default themes are GitHub's, `github-light-default` and
+`github-dark-default`.
 
 ## Announcements
 
@@ -521,7 +525,7 @@ replace) for the explorer, and `renderClientConfig(page)` for its settings.
 `blog-menu-months`, `blog-menu-choice` (`is-empty`), `blog-static`, `blog-results`, `blog-cards`, `blog-card`
 (`is-featured`, `is-pinned`), `blog-card-cover`, `blog-card-body`, `blog-card-label`,
 `blog-card-title`, `blog-card-description`, `blog-pager`, `blog-feeds` and `blog-empty`.
-Inside posts: `heading-anchor`, `code-block`, `code-copy`, `callout`, `callout-note`,
+Inside posts: `heading-anchor`, `table-scroll`, `code-block`, `code-copy`, `callout`, `callout-note`,
 `callout-tip`, `callout-warning` and `callout-title`.
 
 ### `virtual:blog/posts`

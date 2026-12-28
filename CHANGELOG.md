@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+### Changed
+
+- The default code themes are `github-light-default` and `github-dark-default`, whose colors are all readable. Comments in the old dark theme and orange in the old light theme were too faint. To keep the old ones, set `highlight.themes` to `github-light` and `github-dark`
+
+### Fixed
+
+- A wide table scrolls on its own instead of making the whole post scroll sideways on phones. Tables in posts are now inside a `div` with the class `table-scroll`, and `enhanceBlogPage()` lets the keyboard scroll the ones that don't fit
+- Warning callout titles are readable in light and dark. `--blog-warning` now follows the page's color scheme
+- README: the example page shell has the `viewport` tag it needs to fit phones
+
 ## [0.8.1] - 2026-12-24
 
 ### Changed
