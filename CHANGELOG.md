@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.8.2] - 2026-12-28
+
 ### Changed
 
 - The default code themes are `github-light-default` and `github-dark-default`, whose colors are all readable. Comments in the old dark theme and orange in the old light theme were too faint. To keep the old ones, set `highlight.themes` to `github-light` and `github-dark`
