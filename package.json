@@ -90,7 +90,7 @@
   "dependencies": {
     "@shikijs/transformers": "^4.8.2",
     "image-size": "^2.4.0",
-    "markdown-it": "^15.2.1",
+    "markdown-it": "^15.2.2",
     "shiki": "^4.8.2",
     "yaml": "^2.9.1"
   },
